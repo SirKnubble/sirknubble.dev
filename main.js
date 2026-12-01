@@ -1,3 +1,23 @@
+const cursor = document.querySelector(".cursor");
+cursor.style.opacity = "0";
+
+window.addEventListener("pointermove", (event) => {
+  cursor.style.left = event.clientX + "px";
+  cursor.style.top = event.clientY + "px";
+  cursor.style.opacity = "1";
+
+  const hoveredElement = document.elementFromPoint(event.clientX, event.clientY);
+  cursor.classList.toggle(
+    "large",
+    hoveredElement && getComputedStyle(hoveredElement).cursor === "pointer",
+  );
+});
+
+document.addEventListener("pointerleave", () => {
+  cursor.style.opacity = "0";
+});
+
+if (window.Sentry) {
 Sentry.onLoad(function () {
   Sentry.init({
     dsn: "https://51bdd86f0ef20db6f8353b6d02d88c64@o4509440993591296.ingest.de.sentry.io/4510029070008400",
@@ -35,40 +55,9 @@ Sentry.onLoad(function () {
       // in this case User Feedback will not be enabled
     });
 });
+}
 
-const cursor = document.querySelector(".cursor");
-const links = document.querySelectorAll("nav ul li a");
 const navlinks = document.querySelectorAll("nav ul li");
-
-document.addEventListener("mousemove", (e) => {
-  let leftPosition = e.clientX + 4;
-  let topPosition = e.clientY + 4;
-
-  cursor.style.left = leftPosition + "px";
-  cursor.style.top = topPosition + "px";
-});
-
-// Fix it or leave it.
-
-// links.forEach((link) => {
-//   link.addEventListener("mouseenter", () => {
-//     cursor.classList.add("large");
-//   });
-// });
-
-// links.forEach((link) => {
-//   link.addEventListener("mouseleave", () => {
-//     cursor.classList.remove("large");
-//   });
-// });
-
-document.addEventListener("mouseleave", () => {
-  cursor.style.opacity = "0";
-});
-
-document.addEventListener("mouseenter", () => {
-  cursor.style.opacity = "1";
-});
 
 // Animation
 
@@ -76,77 +65,3 @@ navlinks.forEach((li, i) => {
   li.style.animationDelay = 0 + i * 140 + "ms";
 });
 
-// const musicList = [
-//   "assets/music/SULTAN.mp3",
-//   "assets/music/Jammin.mp3",
-//   "assets/music/CLUBBED TO DEATH.mp3",
-//   "assets/music/Wicked Game.mp3",
-//   "assets/music/Banger!.mp3",
-// ];
-
-// document.addEventListener("DOMContentLoaded", () => {
-//   const audio = document.getElementById("background-music");
-//   const playButton = document.getElementById("play-button");
-//   const prevButton = document.getElementById("prev-button");
-//   const nextButton = document.getElementById("next-button");
-//   const volumeSlider = document.getElementById("volume-slider");
-//   const progressBar = document.getElementById("progress-bar");
-//   const songTitle = document.getElementById("song-title");
-//   let isPlaying = false;
-//   let currentIndex = Math.floor(Math.random() * musicList.length); // Start with random
-
-//   // Initial setup
-//   if (musicList.length > 0) {
-//     loadSong(currentIndex);
-//   }
-//   audio.volume = volumeSlider.value;
-
-//   function loadSong(index) {
-//     audio.src = musicList[index];
-//     audio.load();
-//     songTitle.textContent = musicList[index]
-//       .split("/")
-//       .pop()
-//       .replace(".mp3", "");
-//   }
-
-//   playButton.addEventListener("click", () => {
-//     if (isPlaying) {
-//       audio.pause();
-//       playButton.textContent = "▶";
-//     } else {
-//       audio.play();
-//       playButton.textContent = "⏸";
-//     }
-//     isPlaying = !isPlaying;
-//   });
-
-//   prevButton.addEventListener("click", () => {
-//     currentIndex = Math.floor(Math.random() * musicList.length);
-//     loadSong(currentIndex);
-//     if (isPlaying) audio.play();
-//   });
-
-//   nextButton.addEventListener("click", () => {
-//     currentIndex = Math.floor(Math.random() * musicList.length);
-//     loadSong(currentIndex);
-//     if (isPlaying) audio.play();
-//   });
-
-//   volumeSlider.addEventListener("input", () => {
-//     audio.volume = volumeSlider.value;
-//   });
-
-//   // Update progress bar
-//   audio.addEventListener("timeupdate", () => {
-//     if (audio.duration > 0) {
-//       const progress = (audio.currentTime / audio.duration) * 100;
-//       progressBar.value = progress;
-//     }
-//   });
-
-//   // Automatisch nächstes Lied nach Ende
-//   audio.addEventListener("ended", () => {
-//     nextButton.click();
-//   });
-// });

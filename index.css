@@ -84,7 +84,7 @@
   justify-content: space-between;
   font-family: "PressStart2P";
   color: white;
-  cursor: pointer;
+  ;
 }
 .navbar-nav-links2 {
   gap: var(--dl-space-space-unit);
@@ -226,6 +226,7 @@
 .home-section {
   width: 100%;
   height: 877px;
+  flex-grow: 1;
   display: flex;
   align-items: center;
   border-color: #51515a;
@@ -463,18 +464,33 @@
 
 .cursor {
   position: fixed;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 2px solid #eee;
+  border: 2px solid #fff;
+  background: transparent;
   left: 0;
+  top: 0;
+  opacity: 0;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  transition: width 1000ms, height 1000ms, opacity 0.2s ease;
+  transition:
+    width 180ms,
+    height 180ms,
+    opacity 0.2s ease;
   z-index: 9999;
 }
 
 .cursor.large {
   height: 50px;
   width: 50px;
+}
+
+.home-footer {
+  height: auto;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0 120px;
+  border-width: 0;
 }
